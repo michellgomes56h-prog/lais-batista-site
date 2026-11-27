@@ -349,6 +349,94 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:130;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:.88rem;transition:opacity .35s var(--ease),transform .35s var(--ease);max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- Celular: tudo mais compacto ---------- */
+@media (max-width:639px){
+  body{font-size:14px}
+  section{padding:52px 0}
+  .head{margin-bottom:26px}
+  .eyebrow{font-size:.68rem;letter-spacing:.28em;margin-bottom:8px}
+  .title{font-size:1.5rem;letter-spacing:.12em}
+  .sub{font-size:.86rem}
+  .btn{min-height:42px;padding:0 18px;font-size:.7rem;letter-spacing:.16em}
+  .btn svg{width:14px;height:14px}
+
+  /* início */
+  .hero{padding:calc(var(--header-h) + 22px) 0 40px}
+  .hero-grid{gap:26px}
+  .hero h1{font-size:1.85rem;margin:4px 0 6px}
+  .hero .role{font-size:1rem;margin-bottom:8px}
+  .hero .slogan{font-size:.88rem;margin-bottom:18px}
+  .hero-actions{max-width:280px;gap:8px}
+  .hero .frame{width:min(100%,250px);padding:8px}
+  .thumbs{margin:26px auto 0;max-width:280px;gap:6px}
+  .thumb{border-radius:6px}
+
+  /* sobre */
+  .about .frame{width:min(100%,210px);padding:8px;margin-bottom:24px}
+  .about-text{font-size:1.04rem;line-height:1.6}
+  .features{margin:22px 0 18px;padding:14px 0}
+  .feature{gap:6px;padding:0 4px}
+  .feature svg{width:20px;height:20px}
+  .feature span{font-size:.86rem}
+  .quote{font-size:.98rem}
+  .signature{font-size:2.2rem}
+
+  /* serviços */
+  .cards{gap:14px}
+  .svc-photo{aspect-ratio:5/2}
+  .svc-photo::after{height:6px;background-size:12px 6px;background-image:radial-gradient(circle at 6px 6px,var(--card) 5.5px,transparent 6px)}
+  .svc-body{padding:26px 18px 14px}
+  .svc-icon{width:40px;height:40px;top:-20px;left:16px}
+  .svc-icon svg{width:16px;height:16px}
+  .svc-body h3{font-size:1.22rem}
+  .svc-body .desc{font-size:.82rem;margin-bottom:6px}
+  .price-list a,.price-list button{padding:6px 0}
+  .price-list .n{font-size:.98rem}
+  .price-list .v{font-size:.92rem}
+  .svc-note{font-size:.78rem;margin-top:14px}
+
+  /* portfólio */
+  .masonry{columns:3;column-gap:6px}
+  .work{margin-bottom:6px;border-radius:6px}
+  .center{margin-top:22px}
+
+  /* listas */
+  .lines > li{padding:14px 0}
+  .lines h3{font-size:1.1rem}
+  .lines p{font-size:.88rem}
+  .steps > li{grid-template-columns:34px 1fr}
+  .roman{font-size:1.2rem}
+  .contact > li{grid-template-columns:28px 1fr}
+  .contact svg{width:18px;height:18px}
+
+  /* pagamento */
+  .pay{gap:8px}
+  .pay summary{padding:13px 16px;gap:12px}
+  .pay summary svg{width:20px;height:20px}
+  .pay summary b{font-size:1.1rem}
+  .pay summary small{font-size:.58rem}
+  .pay .det{padding:0 16px 16px 48px;font-size:.88rem}
+
+  /* formulário e janela */
+  .booking{padding:18px}
+  .field{margin-bottom:14px}
+  fieldset.field{margin-bottom:14px}
+  .field label,.field legend{font-size:.6rem;margin-bottom:2px}
+  .field input,.field select{min-height:38px;padding:4px 0;font-size:1.02rem}
+  .two{grid-template-columns:1fr 1fr;gap:0 14px}
+  .form-note{font-size:.76rem;margin-top:8px}
+  .sheet{padding:20px 18px calc(16px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+  .sheet h2{font-size:1.15rem;margin-bottom:12px}
+  .sheet-close{top:8px;right:8px}
+
+  /* rodapé e botão flutuante */
+  .footer{padding:32px 0 calc(28px + env(safe-area-inset-bottom))}
+  .footer-logo{width:min(180px,56vw)}
+  .footer p{font-size:.62rem}
+  .fab{width:46px;height:46px}
+  .fab svg{width:21px;height:21px}
+}
+
 /* ---------- Reveal ---------- */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
