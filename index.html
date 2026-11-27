@@ -93,11 +93,15 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 .btn svg{width:16px;height:16px;flex:none}
 .btn-primary{background:var(--btn);color:#fff}
 .btn-primary:hover{background:var(--btn-hover)}
-/* ondinha em volta dos botões de ação */
-.wave-btn::before,.wave-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--btn);opacity:0;pointer-events:none;animation:btnWave 2.6s ease-out infinite}
-.wave-btn::after{animation-delay:1.3s}
-@keyframes btnWave{0%{inset:-1px;opacity:1}70%{opacity:.35}100%{inset:-14px;opacity:0}}
-@media (prefers-reduced-motion:reduce){.wave-btn::before,.wave-btn::after{animation:none;display:none}}
+/* ondinha: uma linha longa que percorre a borda dos botões de ação */
+@property --onda{syntax:"<angle>";inherits:false;initial-value:0deg}
+.wave-btn::before{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:1.6px;pointer-events:none;
+  background:conic-gradient(from var(--onda),transparent 0deg,transparent 110deg,rgba(204,86,113,.12) 160deg,rgba(204,86,113,.55) 250deg,#CC5671 320deg,#B23C59 352deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:onda 3.2s linear infinite}
+@keyframes onda{to{--onda:360deg}}
+@media (prefers-reduced-motion:reduce){.wave-btn::before{animation:none;background:rgba(204,86,113,.35)}}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--gold)}
 .btn-line:hover{background:rgba(176,142,98,.1)}
 .link-caps{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;font-weight:400}
