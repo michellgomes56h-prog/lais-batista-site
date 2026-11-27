@@ -112,7 +112,7 @@ section{position:relative;padding:clamp(72px,10vw,120px) 0}
 [data-ph].is-missing::before{opacity:.75}
 
 /* ---------- INTRO ---------- */
-.intro{position:fixed;inset:0;z-index:150;background:radial-gradient(120% 80% at 50% 45%,#FFF9F7 0%,var(--bg) 55%,#F8E7E3 100%);display:grid;place-items:center;animation:introOut .8s cubic-bezier(.6,0,.2,1) 2.4s forwards;will-change:transform,opacity}
+.intro{position:fixed;inset:0;z-index:150;background:radial-gradient(120% 80% at 50% 50%,#FEF4F3 0%,#FDF3F1 45%,#F8E7E3 100%);display:grid;place-items:center;animation:introOut .8s cubic-bezier(.6,0,.2,1) 2.4s forwards;will-change:transform,opacity}
 .intro-seen .intro{display:none}
 html:not(.js) .intro{display:none}
 .intro.is-skipping{animation:introOut .45s cubic-bezier(.6,0,.2,1) forwards}
@@ -137,7 +137,10 @@ html:not(.js) .intro{display:none}
 .ring circle{fill:none;stroke:var(--gold);stroke-width:1.2}
 .ring .inner{stroke:var(--gold-soft);stroke-width:.6}
 @keyframes ringIn{to{opacity:1;transform:scale(1)}}
-.intro-logo{position:absolute;inset:13%;display:grid;place-items:center;opacity:0;transform:scale(.92);filter:blur(8px);animation:logoIn .75s var(--ease) 1.4s forwards}
+.intro-logo{position:absolute;inset:13% 6%;display:grid;place-items:center;opacity:0;transform:scale(.92);filter:blur(8px);animation:logoIn .75s var(--ease) 1.4s forwards}
+.intro-logo{background:none}
+.intro-logo:not(.is-missing)::before{display:none}
+.logo-soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .intro-logo img{width:100%;height:100%;object-fit:contain}
 @keyframes logoIn{to{opacity:1;transform:scale(1);filter:blur(0)}}
 .logo-fallback{display:none;text-align:center;line-height:1}
@@ -162,8 +165,8 @@ html:not(.js) .intro{display:none}
 .site-header.scrolled{background:rgba(253,244,242,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 8px 28px -22px rgba(90,50,50,.45)}
 .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brand-logo{width:52px;height:52px;border-radius:50%;flex:none;background:none}
-.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-logo{width:52px;height:52px;border-radius:50%;flex:none;background:none;border:1px solid var(--gold-soft);overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
 .brand-logo.is-missing{border:1px solid var(--gold-soft);display:grid;place-items:center}
 .brand-logo.is-missing::before{display:none}
 .brand-logo .mini-fallback{display:none;font-family:var(--script);color:var(--rose-text);font-size:1.25rem;line-height:1}
@@ -392,8 +395,9 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
 
 /* ---------- RODAPÉ ---------- */
 .footer{padding:48px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid rgba(201,164,106,.3)}
-.footer .brand-logo{width:76px;height:76px;margin:0 auto 14px}
-.footer .brand-logo .mini-fallback{font-size:1.6rem}
+.footer-logo{display:block;width:min(260px,70vw);margin:0 auto 18px;background:none}
+.footer-logo img{width:100%;height:auto}
+.footer-logo.is-missing::before{display:none}
 .footer p{margin:0;color:var(--ink-2);font-size:.9rem;letter-spacing:.04em}
 
 /* ---------- WhatsApp flutuante ---------- */
@@ -436,7 +440,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
     <span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span>
     <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99"/><circle class="inner" cx="100" cy="100" r="94"/></svg>
     <div class="intro-logo" data-ph>
-      <img src="img/logo-raiz-delas.png" alt="" width="400" height="400" fetchpriority="high">
+      <img class="logo-soft" src="img/logo-raiz-delas.jpg" alt="" width="900" height="239" fetchpriority="high">
       <span class="logo-fallback"><b>Raiz Delas</b><small>studio de beleza</small></span>
     </div>
     <div class="drop-wrap">
@@ -467,7 +471,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
   <div class="container header-inner">
     <a class="brand" href="#inicio" aria-label="Laís Batista · Raiz Delas Studio, início">
       <span class="brand-logo" data-ph>
-        <img src="img/logo-raiz-delas.png" alt="" width="104" height="104">
+        <img src="img/logo-flor.jpg" alt="" width="104" height="104">
         <span class="mini-fallback" aria-hidden="true">RD</span>
       </span>
       <span class="brand-name">Laís Batista<small>Nail Designer</small></span>
@@ -809,11 +813,11 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
 </main>
 
 <!-- ========== RODAPÉ ========== -->
-<footer class="footer alt">
+<footer class="footer">
   <div class="container">
-    <span class="brand-logo" data-ph>
-      <img src="img/logo-raiz-delas.png" alt="Logo Raiz Delas Studio de Beleza" width="152" height="152" loading="lazy" decoding="async">
-      <span class="mini-fallback" aria-hidden="true">Raiz Delas</span>
+    <span class="footer-logo" data-ph>
+      <img class="logo-soft" src="img/logo-raiz-delas.jpg" alt="Logo Raiz Delas Studio de Beleza" width="900" height="239" loading="lazy" decoding="async">
+      <span class="logo-fallback" aria-hidden="true"><b>Raiz Delas</b><small>studio de beleza</small></span>
     </span>
     <p>© 2026 · Laís Batista · Nail Designer · Raiz Delas Studio</p>
   </div>

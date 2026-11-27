@@ -6,7 +6,8 @@ Site de uma página (HTML + CSS + JS num único `index.html`, sem frameworks).
 
 Coloque na pasta `img/` (mesmos nomes):
 
-- `logo-raiz-delas.png` (logo)
+- `logo-raiz-delas.jpg` (logo horizontal, usada na abertura e no rodapé)
+- `logo-flor.jpg` (flores da logo, usadas no ícone do topo)
 - `lais.jpg` (retrato da Laís, de preferência em pé, proporção 4:5)
 - `trabalho-01.jpg` até `trabalho-12.jpg` (fotos dos trabalhos)
 
