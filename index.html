@@ -236,12 +236,13 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 .svc-body h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 4px;line-height:1.2}
 .svc-body .desc{margin:0 0 14px;color:var(--ink-2);font-size:.92rem}
 .price-list{list-style:none;margin:0;padding:0}
-.price-list a{display:flex;align-items:baseline;gap:10px;padding:9px 0;text-decoration:none;border-top:1px solid transparent}
+.price-list button{width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.price-list a,.price-list button{display:flex;align-items:baseline;gap:10px;padding:9px 0;text-decoration:none;border-top:1px solid transparent}
 .price-list .n{font-family:var(--serif);font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .price-list .dots{flex:1;min-width:16px;border-bottom:1.5px dotted #C9B8AF;transform:translateY(-4px)}
 .price-list .v{font-family:var(--serif);font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
 .price-list .v::before{content:"✦";color:var(--gold);margin-right:6px;font-size:.7rem;vertical-align:1px}
-@media (hover:hover){.price-list a:hover .n{color:var(--rose)}}
+@media (hover:hover){.price-list a:hover .n,.price-list button:hover .n{color:var(--rose)}}
 .svc-note{text-align:center;color:var(--ink-2);font-size:.85rem;margin:22px auto 0}
 @media (min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.svc-photo{aspect-ratio:4/3}}
 
@@ -313,6 +314,18 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 @media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
 .booking .btn{width:100%;margin-top:4px}
 .form-note{font-size:.82rem;color:var(--ink-2);text-align:center;margin:12px 0 0}
+
+/* ---------- Janela de agendamento ---------- */
+.modal{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;background:rgba(47,38,38,.38);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet{position:relative;width:100%;max-height:92vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .35s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet .eyebrow{margin-bottom:4px}
+.sheet h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px}
+.sheet-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--ink);font-weight:300}
+.sheet .booking{background:none;border:0;padding:0}
+@media (min-width:640px){.modal{align-items:center}.sheet{width:min(480px,100% - 40px);border-radius:18px;padding:32px 32px 28px}}
+.field select:disabled{color:var(--ink-2);opacity:.7}
 
 /* ---------- CONTATO ---------- */
 .contact > li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
@@ -390,7 +403,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary header-cta" data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar</a>
+    <a class="btn btn-primary header-cta" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
@@ -408,7 +421,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
     <li><a href="#agendar">Agendar</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
-  <a class="btn btn-primary" data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  <a class="btn btn-primary" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar horário</a>
 </aside>
 
 <main id="conteudo">
@@ -422,7 +435,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
         <p class="role rv rv-hero">Nail Designer &amp; Especialista em Alongamentos</p>
         <p class="slogan rv rv-hero">Beleza, autoestima e cuidado em cada detalhe.</p>
         <div class="hero-actions rv rv-hero">
-          <a class="btn btn-primary" data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener">
+          <a class="btn btn-primary" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-2 1.37-.51.05-1 .24-3.37-.7-2.84-1.12-4.65-4.04-4.79-4.23-.14-.19-1.14-1.52-1.14-2.9s.72-2.06.98-2.34c.25-.28.55-.35.74-.35l.53.01c.17.01.4-.06.62.48.25.6.84 2.06.91 2.21.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.13.07.72-.18 1.41z"/></svg>
             Agendar pelo WhatsApp
           </a>
@@ -489,7 +502,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
       <h2 class="title rv">Serviços</h2>
     </header>
     <div class="cards" id="cards"></div>
-    <p class="svc-note rv">Toque no serviço para agendar pelo WhatsApp.</p>
+    <p class="svc-note rv">Toque no serviço para escolher o dia e o horário.</p>
   </div>
 </section>
 
@@ -580,36 +593,33 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
     <header class="head">
       <span class="eyebrow rv">Agendamento</span>
       <h2 class="title rv">Agende seu horário</h2>
-      <p class="sub rv">Preencha e envie. A mensagem chega pronta no meu WhatsApp.</p>
+      <p class="sub rv">Escolha o serviço, o dia e o horário. A mensagem chega pronta no meu WhatsApp.</p>
     </header>
     <form class="booking rv" id="bookingForm" novalidate>
-      <div class="field" id="f-nome">
-        <label for="nome">Seu nome</label>
-        <input id="nome" name="nome" type="text" autocomplete="given-name" placeholder="Como posso te chamar?" aria-describedby="e-nome" required>
-        <p class="err" id="e-nome">Conte seu nome, por favor.</p>
+      <div class="field" data-f="servico">
+        <label for="b-servico">Serviço</label>
+        <select id="b-servico" name="servico" aria-describedby="b-e-servico" required><option value="">Escolha um serviço</option></select>
+        <p class="err" id="b-e-servico">Escolha um serviço.</p>
       </div>
-      <div class="field" id="f-servico">
-        <label for="servico">Serviço</label>
-        <select id="servico" name="servico" aria-describedby="e-servico" required><option value="">Escolha um serviço</option></select>
-        <p class="err" id="e-servico">Escolha um serviço.</p>
+      <div class="field" data-f="nome">
+        <label for="b-nome">Nome completo</label>
+        <input id="b-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome" aria-describedby="b-e-nome" required>
+        <p class="err" id="b-e-nome">Escreva seu nome e sobrenome.</p>
       </div>
       <div class="two">
-        <div class="field" id="f-data">
-          <label for="data">Data desejada</label>
-          <input id="data" name="data" type="date" aria-describedby="e-data" required>
-          <p class="err" id="e-data">Escolha uma data a partir de hoje.</p>
+        <div class="field" data-f="data">
+          <label for="b-data">Data</label>
+          <input id="b-data" name="data" type="date" aria-describedby="b-e-data" required>
+          <p class="err" id="b-e-data">Escolha uma data a partir de hoje.</p>
         </div>
-        <fieldset class="field" id="f-periodo" aria-describedby="e-periodo">
-          <legend>Período</legend>
-          <div class="periods">
-            <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
-            <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
-          </div>
-          <p class="err" id="e-periodo">Escolha manhã ou tarde.</p>
-        </fieldset>
+        <div class="field" data-f="hora">
+          <label for="b-hora">Horário</label>
+          <select id="b-hora" name="hora" aria-describedby="b-e-hora" required disabled><option value="">Escolha a data antes</option></select>
+          <p class="err" id="b-e-hora">Escolha um horário.</p>
+        </div>
       </div>
       <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
-      <p class="form-note">O horário fica garantido depois da minha confirmação.</p>
+      <p class="form-note">A Laís confirma a disponibilidade pelo WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -669,6 +679,40 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Próximo trabalho"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="sheet-close" id="modalClose" type="button" aria-label="Fechar">×</button>
+    <span class="eyebrow">Agendamento</span>
+    <h2 id="modalTitle">Escolha seu horário</h2>
+    <form class="booking " id="modalForm" novalidate>
+      <div class="field" data-f="servico">
+        <label for="m-servico">Serviço</label>
+        <select id="m-servico" name="servico" aria-describedby="m-e-servico" required><option value="">Escolha um serviço</option></select>
+        <p class="err" id="m-e-servico">Escolha um serviço.</p>
+      </div>
+      <div class="field" data-f="nome">
+        <label for="m-nome">Nome completo</label>
+        <input id="m-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome" aria-describedby="m-e-nome" required>
+        <p class="err" id="m-e-nome">Escreva seu nome e sobrenome.</p>
+      </div>
+      <div class="two">
+        <div class="field" data-f="data">
+          <label for="m-data">Data</label>
+          <input id="m-data" name="data" type="date" aria-describedby="m-e-data" required>
+          <p class="err" id="m-e-data">Escolha uma data a partir de hoje.</p>
+        </div>
+        <div class="field" data-f="hora">
+          <label for="m-hora">Horário</label>
+          <select id="m-hora" name="hora" aria-describedby="m-e-hora" required disabled><option value="">Escolha a data antes</option></select>
+          <p class="err" id="m-e-hora">Escolha um horário.</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
+      <p class="form-note">A Laís confirma a disponibilidade pelo WhatsApp.</p>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -678,7 +722,6 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 const CONFIG = {
   whatsapp: "5555997010890",
   mensagemPadrao: "Oi, Laís! Vim pelo seu site e gostaria de agendar um horário 💅",
-  mensagemServico: "Oi, Laís! Vim pelo seu site e quero agendar: {servico} 💅",
   pix: "06225989021",
   pixTipo: "CPF", // na tela aparece com parte dos números escondida; o botão copia a chave completa
   endereco: "Rua Samuel Morse, 1086, Bairro Aliança",
@@ -687,6 +730,12 @@ const CONFIG = {
     "Segunda a sexta, das 7h às 18h",
     "Sábado, das 8h às 20h"
   ],
+  // horários que aparecem para escolher no agendamento
+  // dias: 0 domingo, 1 segunda ... 6 sábado; [abre, fecha]. O último horário oferecido é "fecha" menos o intervalo.
+  agenda: {
+    intervaloMinutos: 60,
+    dias: { 1: ["07:00", "18:00"], 2: ["07:00", "18:00"], 3: ["07:00", "18:00"], 4: ["07:00", "18:00"], 5: ["07:00", "18:00"], 6: ["08:00", "20:00"] }
+  },
   instagramLais: "https://www.instagram.com/lais_batista_nail_designer/",
   totalTrabalhos: 10, // quantas fotos existem: img/trabalho-01.jpg … img/trabalho-10.jpg (ao adicionar mais, aumente aqui)
   descricoesTrabalhos: [
@@ -751,7 +800,6 @@ const CONFIG = {
 
   /* ---------- WhatsApp ---------- */
   const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg || CONFIG.mensagemPadrao)}`;
-  const waServico = nome => waLink(CONFIG.mensagemServico.replace("{servico}", nome));
   $$("[data-wa]").forEach(a => { a.href = waLink(); });
   function formatPhone(n) {
     const d = String(n).replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
@@ -805,7 +853,7 @@ const CONFIG = {
     gota: '<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11Z"/>',
     esmalte: '<rect x="7" y="10" width="10" height="11" rx="2"/><path d="M10 10V3h4v7"/>'
   };
-  const select = $("#servico");
+  const selects = $$("select[name=servico]");
   $("#cards").innerHTML = CONFIG.servicos.map(cat => `
     <article class="svc-card rv rv-s">
       <div class="svc-photo" data-ph><img src="${esc(cat.foto)}" alt="${esc(cat.categoria)}: trabalho da Laís Batista" loading="lazy" decoding="async" width="900" height="1200"></div>
@@ -816,8 +864,8 @@ const CONFIG = {
         <ul class="price-list">
           ${cat.itens.map(it => {
             const full = it.nomeCompleto || it.nome;
-            return `<li><a href="${waServico(full)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(full)}, ${esc(it.preco)}, pelo WhatsApp">
-              <span class="n">${esc(it.nome)}</span><span class="dots" aria-hidden="true"></span><span class="v">${isUnset(it.preco) ? "a confirmar" : esc(it.preco)}</span></a></li>`;
+            return `<li><button type="button" data-servico="${esc(full)}" aria-label="Agendar ${esc(full)}, ${esc(it.preco)}">
+              <span class="n">${esc(it.nome)}</span><span class="dots" aria-hidden="true"></span><span class="v">${isUnset(it.preco) ? "a confirmar" : esc(it.preco)}</span></button></li>`;
           }).join("")}
         </ul>
       </div>
@@ -826,7 +874,7 @@ const CONFIG = {
     const og = document.createElement("optgroup");
     og.label = cat.categoria;
     cat.itens.forEach(it => { const full = it.nomeCompleto || it.nome; og.appendChild(new Option(full, full)); });
-    select.appendChild(og);
+    selects.forEach(sel => sel.appendChild(og.cloneNode(true)));
   });
 
   /* ---------- Portfólio + miniaturas ---------- */
@@ -906,35 +954,101 @@ const CONFIG = {
   const dets = $$(".pay details");
   dets.forEach(d => d.addEventListener("toggle", () => { if (d.open) dets.forEach(o => { if (o !== d) o.open = false; }); }));
 
-  /* ---------- Formulário ---------- */
-  const form = $("#bookingForm"), dateIn = $("#data");
-  const today = new Date();
-  const todayISO = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
-  dateIn.min = todayISO;
-  const setErr = (id, bad) => {
-    const f = $("#f-" + id);
-    if (bad) f.setAttribute("data-invalid", ""); else f.removeAttribute("data-invalid");
-    const ctl = f.querySelector("input:not([type=radio]), select");
-    if (ctl) ctl.setAttribute("aria-invalid", bad);
-    return bad;
-  };
-  form.addEventListener("input", e => { const f = e.target.closest(".field"); if (f) f.removeAttribute("data-invalid"); });
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const nome = form.nome.value.trim(), servico = form.servico.value, data = dateIn.value;
-    const periodo = (form.querySelector("input[name=periodo]:checked") || {}).value || "";
-    const errs = [
-      setErr("nome", nome.length < 2) && "#nome",
-      setErr("servico", !servico) && "#servico",
-      setErr("data", !data || data < todayISO) && "#data",
-      setErr("periodo", !periodo) && "input[name=periodo]"
-    ].filter(Boolean);
-    if (errs.length) { $(errs[0]).focus(); return; }
-    const [y, m, d] = data.split("-");
-    const dia = new Date(+y, +m - 1, +d).toLocaleDateString("pt-BR", { weekday: "long" });
-    const msg = `Oi, Laís! Vim pelo seu site e quero agendar 💅\n\n` +
-      `• Nome: ${nome}\n• Serviço: ${servico}\n• Data: ${d}/${m}/${y} (${dia})\n• Período: ${periodo}\n\nAguardo sua confirmação ✨`;
-    window.open(waLink(msg), "_blank", "noopener");
+  /* ---------- Agendamento (seção e janela) ---------- */
+  const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const fmtHora = min => { const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${pad2(m)}` : `${h}h`; };
+  const todayISO = (() => { const t = new Date(); return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`; })();
+  const parseISO = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  function slotsFor(iso) {
+    const ag = CONFIG.agenda || {}, step = ag.intervaloMinutos || 60;
+    const faixa = (ag.dias || {})[parseISO(iso).getDay()];
+    if (!faixa) return [];
+    const out = [], ini = toMin(faixa[0]), fim = toMin(faixa[1]);
+    const agora = new Date(), minAgora = agora.getHours() * 60 + agora.getMinutes();
+    for (let t = ini; t + step <= fim; t += step) if (iso !== todayISO || t > minAgora) out.push(t);
+    return out;
+  }
+  function setupForm(form) {
+    const f = name => form.querySelector(`[data-f="${name}"]`);
+    const dateIn = form.data, horaSel = form.hora;
+    dateIn.min = todayISO;
+    const setErr = (name, bad, msg) => {
+      const box = f(name);
+      if (msg) box.querySelector(".err").textContent = msg;
+      if (bad) box.setAttribute("data-invalid", ""); else box.removeAttribute("data-invalid");
+      box.querySelector("input, select").setAttribute("aria-invalid", bad);
+      return bad;
+    };
+    function fillHoras() {
+      const iso = dateIn.value;
+      horaSel.innerHTML = "";
+      if (!iso) { horaSel.add(new Option("Escolha a data antes", "")); horaSel.disabled = true; return; }
+      const slots = slotsFor(iso);
+      if (!slots.length) {
+        const fechado = !((CONFIG.agenda || {}).dias || {})[parseISO(iso).getDay()];
+        horaSel.add(new Option(fechado ? "Sem atendimento nesse dia" : "Sem horários hoje", ""));
+        horaSel.disabled = true;
+        setErr("data", true, fechado ? "Nesse dia não tem atendimento. Escolha de segunda a sábado." : "Os horários de hoje já passaram. Escolha outro dia.");
+        return;
+      }
+      setErr("data", false);
+      horaSel.disabled = false;
+      horaSel.add(new Option("Escolha um horário", ""));
+      slots.forEach(t => horaSel.add(new Option(fmtHora(t), fmtHora(t))));
+    }
+    dateIn.addEventListener("change", fillHoras);
+    form.addEventListener("input", e => { const box = e.target.closest(".field"); if (box && e.target !== dateIn) box.removeAttribute("data-invalid"); });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = form.nome.value.trim().replace(/\s+/g, " "), servico = form.servico.value, data = dateIn.value, hora = horaSel.value;
+      const dataRuim = !data || data < todayISO || !slotsFor(data).length;
+      const errs = [
+        setErr("servico", !servico) && form.servico,
+        setErr("nome", nome.split(" ").filter(w => w.length > 1).length < 2) && form.nome,
+        (dataRuim ? setErr("data", true, data && data >= todayISO ? f("data").querySelector(".err").textContent : "Escolha uma data a partir de hoje.") : setErr("data", false)) && dateIn,
+        setErr("hora", !dataRuim && !hora) && horaSel
+      ].filter(Boolean);
+      if (errs.length) { errs[0].focus(); return; }
+      const dt = parseISO(data);
+      const quando = `${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)} (${DIAS[dt.getDay()]})`;
+      const msg = `Oi, Laís! Vim pelo seu site 💅\n\nTem horário para *${servico}* no dia *${quando}* às *${hora}*?\n\nNome: ${nome}`;
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+    return { reset() { form.reset(); fillHoras(); form.querySelectorAll("[data-invalid]").forEach(x => x.removeAttribute("data-invalid")); } };
+  }
+  setupForm($("#bookingForm"));
+  const modal = $("#modal"), modalForm = $("#modalForm"), modalCtl = setupForm(modalForm);
+  let modalFocus = null;
+  function openModal(servico) {
+    modalFocus = document.activeElement;
+    modalCtl.reset();
+    modalForm.servico.value = servico || "";
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    root.style.overflow = "hidden";
+    setTimeout(() => (servico ? modalForm.nome : modalForm.servico).focus(), 60);
+  }
+  function closeModal() {
+    modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+    root.style.overflow = "";
+    if (modalFocus) modalFocus.focus();
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-servico]");
+    if (b) { openModal(b.dataset.servico); return; }
+    const a = e.target.closest("[data-agendar]");
+    if (a) { e.preventDefault(); if (document.body.classList.contains("menu-open")) setMenu(false); openModal(""); }
+  });
+  $("#modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    else if (e.key === "Tab") {
+      const f = $$("button, input, select:not(:disabled)", modal), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
   /* ---------- Reveal ---------- */
