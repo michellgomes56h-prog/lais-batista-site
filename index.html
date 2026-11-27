@@ -56,6 +56,8 @@
   --rose:#A8646C;        /* acento rosé (itálicos, assinatura) */
   --rose-deep:#93525A;   /* botões */
   --rose-deeper:#7C434A;
+  --btn:#CC5671;         /* cor dos botões */
+  --btn-hover:#B23C59;
   --serif:"Cormorant Garamond","Times New Roman",serif;
   --script:"Great Vibes","Brush Script MT",cursive;
   --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -87,10 +89,15 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 .sub{margin:14px auto 0;color:var(--ink-2);max-width:440px;font-size:.95rem}
 
 /* ---------- Botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-family:var(--sans);font-weight:400;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-family:var(--sans);font-weight:400;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
 .btn svg{width:16px;height:16px;flex:none}
-.btn-primary{background:var(--rose-deep);color:#fff}
-.btn-primary:hover{background:var(--rose-deeper)}
+.btn-primary{background:var(--btn);color:#fff}
+.btn-primary:hover{background:var(--btn-hover)}
+/* ondinha em volta dos botões de ação */
+.wave-btn::before,.wave-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--btn);opacity:0;pointer-events:none;animation:btnWave 2.6s ease-out infinite}
+.wave-btn::after{animation-delay:1.3s}
+@keyframes btnWave{0%{inset:-1px;opacity:1}70%{opacity:.35}100%{inset:-14px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.wave-btn::before,.wave-btn::after{animation:none;display:none}}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--gold)}
 .btn-line:hover{background:rgba(176,142,98,.1)}
 .link-caps{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;font-weight:400}
@@ -340,9 +347,10 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 .footer p{margin:0;color:var(--ink-2);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
 
 /* ---------- WhatsApp flutuante ---------- */
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:52px;height:52px;border-radius:50%;background:var(--rose-deep);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(60,30,34,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background .3s}
+.fab.wave-btn{overflow:visible}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:52px;height:52px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(60,30,34,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background .3s}
 .fab.show{opacity:1;transform:none;pointer-events:auto}
-.fab:hover{background:var(--rose-deeper)}
+.fab:hover{background:var(--btn-hover)}
 .fab svg{width:24px;height:24px}
 
 /* ---------- Toast ---------- */
@@ -366,7 +374,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
   .hero h1{font-size:1.85rem;margin:4px 0 6px}
   .hero .role{font-size:1rem;margin-bottom:8px}
   .hero .slogan{font-size:.88rem;margin-bottom:18px}
-  .hero-actions{max-width:280px;gap:8px}
+  .hero-actions{max-width:280px;gap:18px}
   .hero .frame{width:min(100%,250px);padding:8px}
   .thumbs{margin:26px auto 0;max-width:280px;gap:6px}
   .thumb{border-radius:6px}
@@ -491,7 +499,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary header-cta" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar</a>
+    <a class="btn btn-primary header-cta wave-btn" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
@@ -509,7 +517,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
     <li><a href="#agendar">Agendar</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
-  <a class="btn btn-primary" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar horário</a>
+  <a class="btn btn-primary wave-btn" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">Agendar horário</a>
 </aside>
 
 <main id="conteudo">
@@ -523,7 +531,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
         <p class="role rv rv-hero">Nail Designer &amp; Especialista em Alongamentos</p>
         <p class="slogan rv rv-hero">Beleza, autoestima e cuidado em cada detalhe.</p>
         <div class="hero-actions rv rv-hero">
-          <a class="btn btn-primary" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">
+          <a class="btn btn-primary wave-btn" data-wa data-agendar href="https://wa.me/5555997010890" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-2 1.37-.51.05-1 .24-3.37-.7-2.84-1.12-4.65-4.04-4.79-4.23-.14-.19-1.14-1.52-1.14-2.9s.72-2.06.98-2.34c.25-.28.55-.35.74-.35l.53.01c.17.01.4-.06.62.48.25.6.84 2.06.91 2.21.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.13.07.72-.18 1.41z"/></svg>
             Agendar pelo WhatsApp
           </a>
@@ -706,7 +714,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
           <p class="err" id="b-e-hora">Escolha um horário.</p>
         </div>
       </div>
-      <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn btn-primary wave-btn" type="submit">Enviar pelo WhatsApp</button>
       <p class="form-note">A Laís confirma a disponibilidade pelo WhatsApp.</p>
     </form>
   </div>
@@ -753,7 +761,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
   </div>
 </footer>
 
-<a class="fab" id="fab" data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp" tabindex="-1">
+<a class="fab wave-btn" id="fab" data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp" tabindex="-1">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.450 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-2 1.37-.51.05-1 .24-3.37-.7-2.84-1.12-4.65-4.04-4.79-4.23-.14-.19-1.14-1.52-1.14-2.9s.72-2.06.98-2.34c.25-.28.55-.35.74-.35l.53.01c.17.01.4-.06.62.48.25.6.84 2.06.91 2.21.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.13.07.72-.18 1.41z"/></svg>
 </a>
 
@@ -795,7 +803,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
           <p class="err" id="m-e-hora">Escolha um horário.</p>
         </div>
       </div>
-      <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn btn-primary wave-btn" type="submit">Enviar pelo WhatsApp</button>
       <p class="form-note">A Laís confirma a disponibilidade pelo WhatsApp.</p>
     </form>
   </div>
