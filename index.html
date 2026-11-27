@@ -623,7 +623,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
     </header>
     <div class="tabs" id="tabs" role="tablist" aria-label="Categorias de serviços"></div>
     <div id="cats"></div>
-    <p class="note rv">Valores confirmados no atendimento pelo WhatsApp.</p>
+    <p class="note rv">Escolha o serviço e toque em Agendar para falar comigo no WhatsApp.</p>
   </div>
 </section>
 
@@ -789,7 +789,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
     <div class="contact-grid">
       <div class="contact-card rv rv-s">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
-        <div><h3>Raiz Delas Studio de Beleza</h3><p>Santo Ângelo/RS</p><p>Endereço: <span id="endereco"></span></p></div>
+        <div><h3>Raiz Delas Studio de Beleza</h3><p><span id="endereco"></span><br><span id="cidade"></span></p><p><a id="mapa" href="#" target="_blank" rel="noopener" style="color:var(--rose-deep);font-weight:400">Ver no mapa</a></p></div>
       </div>
       <div class="contact-card rv rv-s">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -848,9 +848,14 @@ const CONFIG = {
   whatsapp: "5555997010890",
   mensagemPadrao: "Oi, Laís! Vim pelo seu site e gostaria de agendar um horário 💅",
   mensagemServico: "Oi, Laís! Vim pelo seu site e quero agendar: {servico} 💅",
-  pix: "a confirmar",
-  endereco: "a confirmar",
-  horarios: "a confirmar",
+  pix: "06225989021",
+  pixTipo: "CPF", // aparece na tela como "CPF" com parte dos números escondida; o botão copia a chave completa
+  endereco: "Rua Samuel Morse, 1086, Bairro Aliança",
+  cidade: "Santo Ângelo/RS",
+  horarios: [
+    "Segunda a sexta, das 7h às 18h",
+    "Sábado, das 8h às 20h"
+  ],
   instagramLais: "https://www.instagram.com/lais_batista_nail_designer/",
   instagramStudio: "https://www.instagram.com/raiz_delas_studio_de_beleza/",
   totalTrabalhos: 10, // quantas fotos existem: img/trabalho-01.jpg … img/trabalho-10.jpg (ao adicionar mais, aumente aqui)
@@ -871,32 +876,24 @@ const CONFIG = {
     {
       categoria: "Alongamentos",
       itens: [
-        { nome: "Molde Russo", descricao: "Alongamento esculpido no molde, com acabamento fino e natural.", preco: "a confirmar" },
-        { nome: "Molde F1", descricao: "Alongamento com molde F1, formato uniforme e delicado.", preco: "a confirmar" }
+        { nome: "Alongamento em Gel", descricao: "Unhas mais longas e resistentes, com acabamento natural.", preco: "R$ 100" },
+        { nome: "Manutenção do Alongamento", descricao: "Preenchimento do crescimento para manter o alongamento perfeito.", preco: "R$ 80" },
+        { nome: "Postiça Realista", descricao: "Unhas postiças com aparência natural e delicada.", preco: "R$ 50" }
       ]
     },
     {
-      categoria: "Naturais",
+      categoria: "Banho em Gel",
       itens: [
-        { nome: "Banho em Gel", descricao: "Camada de gel sobre a unha natural para mais resistência.", preco: "a confirmar" },
-        { nome: "Esmaltação em Gel", descricao: "Cor com brilho intenso e acabamento impecável.", preco: "a confirmar" },
-        { nome: "Francesinha", descricao: "O clássico atemporal, delicado e elegante.", preco: "a confirmar" }
+        { nome: "Banho em Gel", descricao: "Camada de gel sobre a unha natural para mais resistência.", preco: "R$ 90" },
+        { nome: "Manutenção do Banho em Gel", descricao: "Renovação do gel para manter as unhas firmes e bonitas.", preco: "R$ 80" }
       ]
     },
     {
-      categoria: "Manutenções",
+      categoria: "Esmaltação",
       itens: [
-        { nome: "Manutenção de Molde Russo", descricao: "Preenchimento do crescimento e reequilíbrio do alongamento.", preco: "a confirmar" },
-        { nome: "Manutenção de F1", descricao: "Ajuste do crescimento para manter o formato perfeito.", preco: "a confirmar" },
-        { nome: "Manutenção de Banho em Gel", descricao: "Renovação do gel para unhas firmes e bonitas.", preco: "a confirmar" }
-      ]
-    },
-    {
-      categoria: "Pés & Adicionais",
-      itens: [
-        { nome: "Pé em Gel", descricao: "Esmaltação em gel nos pés, com brilho e acabamento cuidadoso.", preco: "a confirmar" },
-        { nome: "Esmalte Magnético", descricao: "Efeito de luz que se move, com reflexo hipnotizante.", preco: "a confirmar" },
-        { nome: "Nail Art / Decoração", descricao: "Detalhes e desenhos pensados para o seu estilo.", preco: "a confirmar" }
+        { nome: "Esmaltação em Gel nas Mãos", descricao: "Cor com brilho intenso e acabamento impecável.", preco: "R$ 70" },
+        { nome: "Esmaltação em Gel nos Pés", descricao: "Pés bonitos e com brilho por muito mais tempo.", preco: "R$ 80" },
+        { nome: "Esmaltação Tradicional", descricao: "A esmaltação clássica, com esmalte comum.", preco: "R$ 35" }
       ]
     }
   ]
@@ -926,8 +923,20 @@ const CONFIG = {
   }
   $("#waNumber").textContent = formatPhone(CONFIG.whatsapp);
   $("#endereco").textContent = CONFIG.endereco;
-  $("#horarios").textContent = CONFIG.horarios;
-  $("#pixKey").textContent = isUnset(CONFIG.pix) ? "Chave a confirmar" : CONFIG.pix;
+  $("#cidade").textContent = CONFIG.cidade || "";
+  $("#mapa").href = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(`${CONFIG.endereco}, ${CONFIG.cidade || ""}`);
+  if (isUnset(CONFIG.endereco)) $("#mapa").hidden = true;
+  const hor = Array.isArray(CONFIG.horarios) ? CONFIG.horarios : [CONFIG.horarios];
+  $("#horarios").innerHTML = hor.map(esc).join("<br>");
+  // CPF aparece com o meio escondido; o botão copia a chave completa
+  function mostraPix(k) {
+    if (isUnset(k)) return "Chave a confirmar";
+    const d = k.replace(/\D/g, "");
+    if ((CONFIG.pixTipo || "").toUpperCase() === "CPF" && d.length === 11) return `CPF ${d.slice(0, 3)}.***.***.${d.slice(9)}`;
+    return k;
+  }
+  $("#pixKey").textContent = mostraPix(CONFIG.pix);
   $("#igLink").href = CONFIG.instagramLais;
 
   /* ---------- Toast ---------- */
