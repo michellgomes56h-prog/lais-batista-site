@@ -50,7 +50,7 @@
 :root{
   --bg:#FDF4F2;
   --bg-alt:#F6E4E1;
-  --rose:#C98389;          /* rosé da logo – decorativo */
+  --rose:#C98389;          /* rosé da logo, decorativo */
   --rose-text:#B06A72;     /* rosé para texto grande (contraste AA) */
   --rose-deep:#A35C63;     /* botões (texto branco AA) */
   --rose-deeper:#8B4C53;   /* hover */
@@ -463,7 +463,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
 <!-- ========== HEADER ========== -->
 <header class="site-header" id="header">
   <div class="container header-inner">
-    <a class="brand" href="#inicio" aria-label="Laís Batista · Raiz Delas Studio — início">
+    <a class="brand" href="#inicio" aria-label="Laís Batista · Raiz Delas Studio, início">
       <span class="brand-logo" data-ph>
         <img src="img/logo-raiz-delas.png" alt="" width="104" height="104">
         <span class="mini-fallback" aria-hidden="true">RD</span>
@@ -836,7 +836,7 @@ fieldset.field{border:0;margin:0 0 20px;padding:0;min-width:0}
 
 <script>
 /* =========================================================
-   CONFIG — edite aqui os dados do site
+   CONFIG: edite aqui os dados do site
    ========================================================= */
 const CONFIG = {
   whatsapp: "5555997010890",
@@ -1004,7 +1004,7 @@ const CONFIG = {
   const N = CONFIG.totalTrabalhos;
   const works = Array.from({ length: N }, (_, i) => ({
     src: `img/trabalho-${pad2(i + 1)}.jpg`,
-    alt: `Unhas feitas pela Laís Batista no Raiz Delas Studio — trabalho ${i + 1} de ${N}`
+    alt: `Unhas feitas pela Laís Batista no Raiz Delas Studio, trabalho ${i + 1} de ${N}`
   }));
   const ratios = ["4/5", "1/1", "3/4", "4/5", "2/3", "1/1", "3/4", "4/5", "1/1", "2/3", "4/5", "3/4"];
   $("#masonry").innerHTML = works.map((w, i) => `
