@@ -338,6 +338,19 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 @media (min-width:640px){.modal{align-items:center}.sheet{width:min(480px,100% - 40px);border-radius:18px;padding:32px 32px 28px}}
 .field select:disabled{color:var(--ink-2);opacity:.7}
 
+/* ---------- PROFISSIONAIS DO STUDIO ---------- */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,280px));justify-content:center;gap:22px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 22px;text-align:center}
+.pro .frame{width:min(100%,170px);padding:8px;margin:0 auto 16px}
+.pro .frame-photo img{object-position:50% 30%}
+.pro-mono{display:grid;place-items:center;width:100%;height:100%;font-family:var(--serif);font-size:2.4rem;letter-spacing:.12em;color:var(--gold);background:linear-gradient(155deg,#F4EAE5,#EBDDD6)}
+.pro h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:.06em;margin:0 0 4px}
+.pro .esp{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1.02rem;line-height:1.4;margin:0 0 16px}
+.pro-links{display:flex;flex-direction:column;gap:8px}
+.pro-links .btn{min-height:42px;font-size:.7rem}
+.btn-soft{background:transparent;color:var(--ink);border-color:var(--btn)}
+.btn-soft:hover{background:rgba(204,86,113,.08)}
+
 /* ---------- CONTATO ---------- */
 .contact > li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
 .contact svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-top:5px}
@@ -517,6 +530,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#portfolio">Portfólio</a></li>
     <li><a href="#cuidados">Cuidados</a></li>
+    <li><a href="#studio">Profissionais</a></li>
     <li><a href="#pagamento">Pagamento</a></li>
     <li><a href="#agendar">Agendar</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -717,8 +731,20 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
   </div>
 </section>
 
+<!-- ========== PROFISSIONAIS DO STUDIO ========== -->
+<section id="studio">
+  <div class="container">
+    <header class="head">
+      <span class="eyebrow rv">Studio Raiz Delas</span>
+      <h2 class="title rv">Profissionais</h2>
+      <p class="sub rv">Conheça as profissionais que fazem parte do studio.</p>
+    </header>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
 <!-- ========== CONTATO ========== -->
-<section id="contato">
+<section class="alt" id="contato">
   <div class="narrow">
     <header class="head">
       <span class="eyebrow rv">Contato</span>
@@ -844,6 +870,16 @@ const CONFIG = {
     "Unhas amendoadas amarelas com contorno de bolinhas prateadas"
   ],
   // foto: imagem do card; icone: alongamento | gota | esmalte
+  // outras profissionais do Studio Raiz Delas (sem foto: aparecem as iniciais)
+  profissionais: [
+    {
+      nome: "Nicoly Ariely",
+      especialidades: ["Micropigmentação labial", "Brow Light", "Lash Lifting"],
+      whatsapp: "5555996105089",
+      instagram: "https://www.instagram.com/nicolyarielybeauty/",
+      foto: "img/equipe-nicoly.jpg"
+    }
+  ],
   servicos: [
     {
       categoria: "Alongamentos",
@@ -969,6 +1005,28 @@ const CONFIG = {
     cat.itens.forEach(it => { const full = it.nomeCompleto || it.nome; og.appendChild(new Option(full, full)); });
     selects.forEach(sel => sel.appendChild(og.cloneNode(true)));
   });
+
+  /* ---------- Profissionais do studio ---------- */
+  const iniciais = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  const pros = CONFIG.profissionais || [];
+  if (!pros.length) $("#studio").hidden = true;
+  $("#team").innerHTML = pros.map(pr => {
+    const primeiro = pr.nome.split(" ")[0];
+    const wa = pr.whatsapp ? `https://wa.me/${pr.whatsapp}?text=${encodeURIComponent(`Oi, ${primeiro}! Vim pelo site do Studio Raiz Delas e gostaria de agendar um horário.`)}` : "";
+    const ig = pr.instagram ? pr.instagram.replace(/\?.*$/, "") : "";
+    const igUser = ig ? "@" + ig.replace(/\/+$/, "").split("/").pop() : "";
+    return `<article class="pro rv rv-s">
+      <div class="frame"><div class="frame-photo" data-ph>${pr.foto
+        ? `<img src="${esc(pr.foto)}" alt="${esc(pr.nome)}, ${esc((pr.especialidades || []).join(", "))}" loading="lazy" decoding="async" width="700" height="875">`
+        : `<span class="pro-mono" aria-hidden="true">${esc(iniciais(pr.nome))}</span>`}</div></div>
+      <h3>${esc(pr.nome)}</h3>
+      <p class="esp">${(pr.especialidades || []).map(esc).join(" · ")}</p>
+      <div class="pro-links">
+        ${wa ? `<a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener" aria-label="Falar com ${esc(pr.nome)} no WhatsApp">WhatsApp</a>` : ""}
+        ${ig ? `<a class="btn btn-soft" href="${esc(ig)}" target="_blank" rel="noopener" aria-label="Instagram de ${esc(pr.nome)}, ${esc(igUser)}">Instagram</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
 
   /* ---------- Portfólio + miniaturas ---------- */
   const N = CONFIG.totalTrabalhos;
