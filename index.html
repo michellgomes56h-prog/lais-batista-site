@@ -386,10 +386,31 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 .contact a.more{display:inline-block;margin-top:6px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);font-weight:400}
 
 /* ---------- RODAPÉ ---------- */
-.footer{padding:44px 0 calc(36px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line);background:#FCF3F1}
-.footer-logo{display:block;width:min(230px,66vw);margin:0 auto 14px;background:none}
+.footer{position:relative;margin:0 8px;border-radius:28px 28px 0 0;border-top:1px solid var(--line);background:#FCF6F4;overflow:hidden}
+@media (min-width:1280px){.footer{margin:0 16px}}
+.footer::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;pointer-events:none;background:radial-gradient(35% 140px at 50% 0%,rgba(68,20,44,.10),transparent)}
+.footer-inner{position:relative;width:min(1080px,100% - 40px);margin:0 auto;padding:48px 0 calc(28px + env(safe-area-inset-bottom))}
+.footer-top{display:flex;flex-direction:column;gap:36px}
+.footer-brand{display:flex;flex-direction:column;gap:12px}
+.footer-logo{display:block;width:min(200px,60vw);background:none}
 .footer-logo img{width:100%;height:auto}
-.footer p{margin:0;color:var(--ink-2);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.footer-brand p{margin:0;max-width:300px;color:var(--ink-2);font-size:.9rem;line-height:1.6}
+.footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.footer-col h3{margin:0 0 12px;font-family:var(--serif);font-weight:500;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.footer-col a,.footer-col span{font-size:.9rem;color:var(--ink-2);text-decoration:none;transition:color .2s}
+.footer-col a:hover,.footer-col .link-btn:hover{color:var(--ink)}
+.footer-col .link-btn{background:none;border:0;padding:0;font:inherit;font-size:.9rem;color:var(--ink-2);cursor:pointer;text-align:left;transition:color .2s}
+.footer-col .mais{display:inline-flex;align-items:center;gap:5px}
+.footer-col .mais svg{width:13px;height:13px;transition:transform .2s ease-out}
+.footer-col .mais:hover svg{transform:translateX(2px)}
+.footer-meta{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.footer-meta p{margin:0;font-size:.74rem;color:var(--ink-2)}
+.footer-meta nav{display:flex;gap:18px}
+.footer-meta a{font-size:.74rem;color:var(--ink-2);text-decoration:none;transition:color .2s}
+.footer-meta a:hover{color:var(--ink)}
+@media (min-width:640px){.footer-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-meta{flex-direction:row;align-items:center;justify-content:space-between}}
+@media (min-width:1000px){.footer-inner{padding-top:64px}.footer-top{flex-direction:row}.footer-brand{width:33%}.footer-nav{flex:1}}
 
 /* ---------- WhatsApp flutuante ---------- */
 .fab.wave-btn{overflow:visible}
@@ -483,9 +504,8 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
   .sheet-close{top:8px;right:8px}
 
   /* rodapé e botão flutuante */
-  .footer{padding:32px 0 calc(28px + env(safe-area-inset-bottom))}
-  .footer-logo{width:min(210px,62vw)}
-  .footer p{font-size:.68rem}
+  .footer{margin:0 6px;border-radius:22px 22px 0 0}
+  .footer-inner{padding-top:40px}
   .fab{width:52px;height:52px}
   .fab svg{width:24px;height:24px}
 }
@@ -803,12 +823,56 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <span class="footer-logo" data-ph>
-      <img class="logo-soft" src="img/logo-raiz-delas.jpg" alt="Logo Raiz Delas Studio de Beleza" width="900" height="239" loading="lazy" decoding="async">
-      <span class="logo-fallback" aria-hidden="true"><b>Raiz Delas</b><small>studio de beleza</small></span>
-    </span>
-    <p>© 2026 · Laís Batista · Nail Designer · Raiz Delas Studio</p>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand rv rv-s">
+        <span class="footer-logo" data-ph>
+          <img class="logo-soft" src="img/logo-raiz-delas.jpg" alt="Logo Raiz Delas Studio de Beleza" width="900" height="239" loading="lazy" decoding="async">
+          <span class="logo-fallback" aria-hidden="true"><b>Raiz Delas</b><small>studio de beleza</small></span>
+        </span>
+        <p>Laís Batista, nail designer e especialista em alongamentos. Beleza, autoestima e cuidado em cada detalhe, em Santo Ângelo/RS.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <div class="footer-col rv rv-s">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#studio">Profissionais</a></li>
+            <li><a href="#pagamento">Pagamento</a></li>
+          </ul>
+        </div>
+        <div class="footer-col rv rv-s">
+          <h3>Serviços</h3>
+          <ul>
+            <li><button type="button" class="link-btn" data-servico="Alongamento em Gel">Alongamento em Gel</button></li>
+            <li><button type="button" class="link-btn" data-servico="Banho em Gel">Banho em Gel</button></li>
+            <li><button type="button" class="link-btn" data-servico="Esmaltação em Gel nas Mãos">Esmaltação em Gel</button></li>
+            <li><button type="button" class="link-btn" data-servico="Postiça Realista">Postiça Realista</button></li>
+            <li><a class="mais" href="#servicos">Ver todos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="footer-col rv rv-s">
+          <h3>Contato</h3>
+          <ul>
+            <li><a data-wa href="https://wa.me/5555997010890" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/lais_batista_nail_designer/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.instagram.com/raiz_delas_studio_de_beleza/" target="_blank" rel="noopener">Instagram do studio</a></li>
+            <li><a id="footerMapa" href="#contato" target="_blank" rel="noopener">Como chegar</a></li>
+            <li><a href="#agendar">Agendar horário</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <p>© 2026 · Laís Batista · Nail Designer · Raiz Delas Studio</p>
+      <nav aria-label="Links rápidos">
+        <a href="#politicas">Políticas</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#contato">Endereço</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -999,7 +1063,8 @@ const CONFIG = {
   $("#endereco").textContent = CONFIG.endereco;
   $("#cidade").textContent = CONFIG.cidade || "";
   $("#mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${CONFIG.endereco}, ${CONFIG.cidade || ""}`);
-  if (isUnset(CONFIG.endereco)) $("#mapa").hidden = true;
+  $("#footerMapa").href = $("#mapa").href;
+  if (isUnset(CONFIG.endereco)) { $("#mapa").hidden = true; $("#footerMapa").closest("li").hidden = true; }
   const hor = Array.isArray(CONFIG.horarios) ? CONFIG.horarios : [CONFIG.horarios];
   $("#horarios").innerHTML = hor.map(esc).join("<br>");
 
