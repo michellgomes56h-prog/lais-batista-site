@@ -56,8 +56,8 @@
   --rose:#A8646C;        /* acento rosé (itálicos, assinatura) */
   --rose-deep:#93525A;   /* botões */
   --rose-deeper:#7C434A;
-  --btn:#CC5671;         /* cor dos botões */
-  --btn-hover:#B23C59;
+  --btn:#44142C;         /* cor dos botões (Plum) */
+  --btn-hover:#5E2341;
   --serif:"Cormorant Garamond","Times New Roman",serif;
   --script:"Great Vibes","Brush Script MT",cursive;
   --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -96,12 +96,12 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 /* ondinha: uma linha longa que percorre a borda dos botões de ação */
 @property --onda{syntax:"<angle>";inherits:false;initial-value:0deg}
 .wave-btn::before{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:1.6px;pointer-events:none;
-  background:conic-gradient(from var(--onda),transparent 0deg,transparent 110deg,rgba(204,86,113,.12) 160deg,rgba(204,86,113,.55) 250deg,#CC5671 320deg,#B23C59 352deg,transparent 360deg);
+  background:conic-gradient(from var(--onda),transparent 0deg,transparent 110deg,rgba(68,20,44,.1) 160deg,rgba(68,20,44,.45) 250deg,#44142C 320deg,#7A3355 352deg,transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
   animation:onda 3.2s linear infinite}
 @keyframes onda{to{--onda:360deg}}
-@media (prefers-reduced-motion:reduce){.wave-btn::before{animation:none;background:rgba(204,86,113,.35)}}
+@media (prefers-reduced-motion:reduce){.wave-btn::before{animation:none;background:rgba(68,20,44,.35)}}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--gold)}
 .btn-line:hover{background:rgba(176,142,98,.1)}
 .link-caps{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;font-weight:400}
@@ -353,7 +353,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 .icon-btn svg{width:18px;height:18px}
 .icon-btn.fill{background:var(--btn);color:#fff}
 .icon-btn.fill:hover{background:var(--btn-hover)}
-.icon-btn:not(.fill):hover{background:rgba(204,86,113,.08)}
+.icon-btn:not(.fill):hover{background:rgba(68,20,44,.08)}
 .ver-perfil{margin-top:12px;background:none;border:0;padding:4px 2px;cursor:pointer;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line);font-weight:400}
 .ver-perfil:hover{color:var(--ink)}
 /* perfil completo (janela) */
@@ -371,7 +371,7 @@ fieldset.field{border:0;margin:0 0 22px;padding:0;min-width:0}
 .pro-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:16px 0 0;font-size:.86rem}
 .pro-contact a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
 .btn-soft{background:transparent;color:var(--ink);border-color:var(--btn)}
-.btn-soft:hover{background:rgba(204,86,113,.08)}
+.btn-soft:hover{background:rgba(68,20,44,.08)}
 
 /* ---------- CONTATO ---------- */
 .contact > li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
