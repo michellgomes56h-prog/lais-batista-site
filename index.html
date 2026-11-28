@@ -93,15 +93,21 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 .btn svg{width:16px;height:16px;flex:none}
 .btn-primary{background:var(--btn);color:#fff}
 .btn-primary:hover{background:var(--btn-hover)}
-/* ondinha: uma linha longa que percorre a borda dos botões de ação */
+/* GradientButton (mesmo efeito do componente button-1): anel com gradiente plum girando em volta do botão */
 @property --onda{syntax:"<angle>";inherits:false;initial-value:0deg}
-.wave-btn::before{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:1.6px;pointer-events:none;
-  background:conic-gradient(from var(--onda),transparent 0deg,transparent 110deg,rgba(68,20,44,.1) 160deg,rgba(68,20,44,.45) 250deg,#44142C 320deg,#7A3355 352deg,transparent 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-  animation:onda 3.2s linear infinite}
+.wave-btn{isolation:isolate;border-color:transparent!important;color:#fff;
+  background:conic-gradient(from var(--onda),#44142C 0deg,#6D1D32 50deg,#F7D6DC 95deg,#E07A94 115deg,#8E2B44 160deg,#44142C 200deg,#8E2B44 250deg,#F7D6DC 285deg,#B23C59 310deg,#44142C 360deg)!important;
+  animation:onda 3.5s linear infinite;box-shadow:0 10px 26px -12px rgba(68,20,44,.55)}
+.wave-btn::after{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(135deg,#5A1C3B 0%,#44142C 55%,#3A1026 100%);transition:filter .3s}
+.wave-btn:hover::after{filter:brightness(1.25)}
+.wave-btn:focus-visible{outline:2px solid #E07A94;outline-offset:4px}
+/* versões contornadas (Instagram, ícones): miolo claro, anel girando */
+.btn-soft.wave-btn,.icon-btn.wave-btn:not(.fill){color:var(--ink)}
+.btn-soft.wave-btn::after,.icon-btn.wave-btn:not(.fill)::after{background:var(--card)}
+.btn-soft.wave-btn:hover::after,.icon-btn.wave-btn:not(.fill):hover::after{filter:none;background:#F7EDEF}
 @keyframes onda{to{--onda:360deg}}
-@media (prefers-reduced-motion:reduce){.wave-btn::before{animation:none;background:rgba(68,20,44,.35)}}
+@media (prefers-reduced-motion:reduce){.wave-btn{animation:none}}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--gold)}
 .btn-line:hover{background:rgba(176,142,98,.1)}
 .link-caps{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;font-weight:400}
